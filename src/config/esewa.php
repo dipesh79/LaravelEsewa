@@ -1,6 +1,7 @@
 <?php
 
 return array(
-    'scd'=>env('ESEWA_MERCHANT_ID','EPAYTEST'),
-    'env'=>env('ESEWA_ENV','Sandbox'),
+    'scd' => env('ESEWA_MERCHANT_ID', 'EPAYTEST'),
+    'url' => env('ESEWA_URL', 'https://rc-epay.esewa.com.np/api/epay'),
+    'secret' => env('ESEWA_SECRET', '8gBm/:&EnhH.1/q')
 );
