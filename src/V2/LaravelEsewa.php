@@ -40,14 +40,15 @@ class LaravelEsewa
         if (!$this->secret) {
             throw new \Exception("Esewa Secret is not set in config file");
         }
+        $totalAmount = $amount + $tax_amount + $delivery_charge+$service_charge;
         $signed_field_names = "total_amount,transaction_uuid,product_code";
-        $data = "total_amount=$amount,transaction_uuid=$order_id,product_code=$this->merchant_id";
+        $data = "total_amount=$totalAmount,transaction_uuid=$order_id,product_code=$this->merchant_id";
         $signature = hash_hmac('sha256', $data, $this->secret, true);
         $signature = base64_encode($signature);
         return [
             'amount' => $amount,
             'tax_amount' => $tax_amount,
-            'total_amount' => $amount + $tax_amount,
+            'total_amount' => $totalAmount,
             'transaction_uuid' => $order_id,
             'product_code' => $this->merchant_id,
             'product_service_charge' => $service_charge,
