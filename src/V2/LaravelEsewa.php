@@ -62,7 +62,7 @@ class LaravelEsewa
 
     public function checkStatus($amount, $transaction_id): array
     {
-        $url = config('esewa.url')."/transaction/status/?product_code=$this->merchant_id&total_amount=$amount&transaction_uuid=$transaction_id";
+        $url = config('esewa.statusUrl')."/transaction/status/?product_code=$this->merchant_id&total_amount=$amount&transaction_uuid=$transaction_id";
         $response = Http::get($url);
         return $response->json();
     }
